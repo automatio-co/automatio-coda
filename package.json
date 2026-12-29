@@ -1,0 +1,22 @@
+{
+  "name": "automatio-connector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automatio connector for Superhuman Docs and Superhuman Go (formerly a Coda pack)",
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai>",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "validate": "shp validate index.ts",
+    "build": "shp build index.ts",
+    "test": "node test/run.mjs",
+    "test:live": "node test/run.mjs --live",
+    "studio": "esbuild index.ts --bundle --format=esm --platform=neutral --target=es2020 --external:@superhuman/plugins-sdk --charset=utf8 --outfile=studio/plugin.ts"
+  },
+  "dependencies": {
+    "@superhuman/plugins-sdk": "1.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0"
+  }
+}
