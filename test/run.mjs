@@ -1,5 +1,5 @@
 // Bundles the tests with the esbuild that the SDK brings, then runs them with node.
-// `npm test` uses a fake API. `npm run test:live` makes two real calls (1 credit) with
+// `npm test` uses a fake API. `npm run test:live` makes a few real calls and one small task (a few credits) with
 // the key in the file that AUTOMATIO_KEY_FILE names; the key is never printed.
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
