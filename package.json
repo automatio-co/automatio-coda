@@ -11,7 +11,7 @@
     "build": "shp build index.ts",
     "test": "node test/run.mjs",
     "test:live": "node test/run.mjs --live",
-    "studio": "esbuild index.ts --bundle --format=esm --platform=neutral --target=es2020 --external:@superhuman/plugins-sdk --charset=utf8 --outfile=studio/plugin.ts"
+    "studio": "node studio/make.mjs"
   },
   "dependencies": {
     "@superhuman/plugins-sdk": "1.25.0"

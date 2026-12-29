@@ -1,4 +1,6 @@
+// @ts-nocheck
 // One file for the Plugin Studio editor, made from index.ts and lib/ (npm run studio).
+
 // index.ts
 import * as sdk4 from "@superhuman/plugins-sdk";
 
@@ -309,11 +311,11 @@ async function sources(context, question, count = 3) {
   );
 }
 async function snapshotPages(context, urls, device) {
-  const pages = [
-    ...new Set(
+  const pages = Array.from(
+    new Set(
       urls.filter((url) => typeof url === "string" && url.trim() !== "").map(webAddress)
     )
-  ];
+  );
   if (pages.length > MAX_WATCHED_PAGES) {
     throw new sdk3.UserVisibleError(
       `This table takes up to ${MAX_WATCHED_PAGES} pages. You gave ${pages.length}.`

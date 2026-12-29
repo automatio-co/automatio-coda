@@ -150,13 +150,13 @@ export async function snapshotPages(
   urls: string[],
   device?: string
 ) {
-  const pages = [
-    ...new Set(
+  const pages = Array.from(
+    new Set(
       urls
         .filter((url) => typeof url === "string" && url.trim() !== "")
         .map(webAddress)
     ),
-  ];
+  );
   if (pages.length > MAX_WATCHED_PAGES) {
     throw new sdk.UserVisibleError(
       `This table takes up to ${MAX_WATCHED_PAGES} pages. You gave ${pages.length}.`
